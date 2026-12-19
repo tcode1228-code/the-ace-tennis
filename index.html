@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>더에이스테니스 아카데미 | 마곡 실내 테니스 · 볼머신</title>
-<meta name="description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이부터 성인 입문·동호인까지 맞춤 레슨.">
+<meta name="description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이(6~10세)·학생(11~18세)·성인·선수준비반 4개 반 맞춤 레슨.">
 <meta name="theme-color" content="#FAFBF7">
 <link rel="canonical" href="https://tcode1228-code.github.io/the-ace-tennis/">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="더에이스테니스 아카데미">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="더에이스테니스 아카데미 | 마곡 실내 테니스 · 볼머신">
-<meta property="og:description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이부터 성인 입문·동호인까지 맞춤 레슨.">
+<meta property="og:description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이(6~10세)·학생(11~18세)·성인·선수준비반 4개 반 맞춤 레슨.">
 <meta property="og:url" content="https://tcode1228-code.github.io/the-ace-tennis/">
 <meta property="og:image" content="https://tcode1228-code.github.io/the-ace-tennis/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="더에이스테니스 아카데미 | 마곡 실내 테니스 · 볼머신">
-<meta name="twitter:description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이부터 성인 입문·동호인까지 맞춤 레슨.">
+<meta name="twitter:description" content="마곡역 도보 3분, 날씨 걱정 없는 프리미엄 실내 풀코트 &amp; 볼머신. 더에이스테니스 아카데미 — 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이(6~10세)·학생(11~18세)·성인·선수준비반 4개 반 맞춤 레슨.">
 <meta name="twitter:image" content="https://tcode1228-code.github.io/the-ace-tennis/images/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
@@ -313,24 +313,60 @@ ul{padding:0; list-style:none;}
   .card-e{grid-column:span 7;}
 }
 
-/* ---------- 맞춤 레슨 프로그램 ---------- */
+/* ---------- 맞춤 레슨 프로그램 (4개 반) ---------- */
 .prog-block{margin-top:clamp(42px, 5.4vw, 72px);}
 .prog-block-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin-bottom:18px;}
 .prog-block-head h3{font-size:clamp(1.25rem, 1.05rem + .8vw, 1.7rem); font-weight:800; letter-spacing:-.02em;}
-.prog-block-head p{font-size:14.5px; color:var(--ink-2);}
+.prog-block-head p{font-size:14.5px; color:var(--ink-2); word-break:keep-all;}
 .prog-grid{display:grid; grid-template-columns:1fr; gap:14px;}
 .prog{
-  position:relative; display:flex; flex-direction:column; gap:8px;
+  position:relative; overflow:hidden; display:flex; flex-direction:column; gap:10px;
   padding:24px; border-radius:22px; background:var(--ivory); border:1px solid var(--line);
   text-decoration:none; color:var(--ink);
   transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .prog:hover{transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:transparent;}
-.prog h4{font-size:1.25rem; font-weight:800; letter-spacing:-.02em;}
-.prog p{flex:1; font-size:14.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all;}
-.prog-cta{display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:14px; font-weight:800; color:var(--green);}
+.prog-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.prog-age{
+  display:inline-flex; align-items:center; min-height:28px; padding:0 11px; border-radius:999px;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  background:var(--mint); color:var(--green);
+}
+.prog-num{font-family:var(--font-disp); font-size:20px; font-weight:700; letter-spacing:.06em; color:var(--ink-2); opacity:.6;}
+.prog h4{font-size:1.3rem; font-weight:800; letter-spacing:-.02em;}
+.prog p{font-size:14.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all;}
+.prog-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+.prog-tags li{
+  display:inline-flex; align-items:center; gap:5px; padding:5px 9px; border-radius:8px;
+  background:var(--paper); border:1px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap;
+}
+.prog-tags .ico{width:14px; height:14px; color:var(--green);}
+.prog-cta{display:inline-flex; align-items:center; gap:6px; margin-top:auto; padding-top:6px; font-size:14px; font-weight:800; color:var(--green);}
 .prog-cta .ico{width:16px; height:16px;}
-@media (min-width:760px){ .prog-grid{grid-template-columns:repeat(3, 1fr); gap:18px;} }
+.prog-kids .prog-age{background:var(--lime-soft); color:#3E5A0E;}
+.prog-student .prog-age{background:var(--sky); color:var(--blue);}
+.prog-adult .prog-age{background:var(--mint); color:var(--green);}
+.prog-elite{
+  background:linear-gradient(145deg, #0C6A4F 0%, #0A4F3D 55%, #0A3F4E 100%);
+  border:none; color:#fff; box-shadow:0 16px 36px rgba(10,74,57,.20);
+}
+.prog-elite .prog-age{background:var(--lime); color:var(--ink);}
+.prog-elite .prog-num{color:rgba(255,255,255,.65); opacity:1;}
+.prog-elite h4{color:#fff;}
+.prog-elite p{color:rgba(255,255,255,.84);}
+.prog-elite .prog-tags li{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.20); color:#fff;}
+.prog-elite .prog-tags .ico{color:var(--lime);}
+.prog-elite .prog-cta{color:var(--lime);}
+.prog-elite:hover{box-shadow:0 22px 48px rgba(10,74,57,.28);}
+.prog-common{
+  display:grid; gap:8px; margin-top:18px; padding:18px 20px;
+  border-radius:18px; background:var(--mint); border:1px solid #D3EBDD;
+}
+.prog-common li{display:flex; align-items:flex-start; gap:8px; font-size:13.5px; font-weight:600; line-height:1.5; color:var(--ink); word-break:keep-all;}
+.prog-common .ico{width:17px; height:17px; margin-top:1px; color:var(--green);}
+@media (min-width:620px){ .prog-common{grid-template-columns:1fr 1fr; gap:8px 20px;} }
+@media (min-width:760px){ .prog-grid{grid-template-columns:repeat(2, 1fr); gap:16px;} }
+@media (min-width:1000px){ .prog-grid{gap:20px;} }
 
 /* ---------- 가격 안내 ---------- */
 .price-layout{display:grid; grid-template-columns:1fr; gap:16px;}
@@ -734,8 +770,8 @@ ul{padding:0; list-style:none;}
           <p class="stat-txt">20분 집중 레슨 + 20분 무인 볼머신 자율 연습</p>
         </div>
         <div class="stat">
-          <p class="stat-num">6~7<small>세부터</small></p>
-          <p class="stat-txt">어린이부터 성인 입문·동호인까지 맞춤 레슨</p>
+          <p class="stat-num">6<small>세부터</small></p>
+          <p class="stat-txt">어린이·학생·성인·선수준비반 4개 반 맞춤 레슨</p>
         </div>
         <div class="stat">
           <p class="stat-num">FREE</p>
@@ -754,7 +790,7 @@ ul{padding:0; list-style:none;}
     <div class="container">
       <header class="sec-head reveal">
         <h2 id="program-title"><svg class="h-ball" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-ball"/></svg>핵심 강점 &amp; 프로그램</h2>
-        <p class="sec-lead">현 엘리트 선수 지도 코치진의 직접 레슨, 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이부터 성인까지 수준에 맞춘 맞춤 지도로 시작합니다.</p>
+        <p class="sec-lead">현 엘리트 선수 지도 코치진의 직접 레슨, 20분 집중 레슨 + 20분 무인 볼머신 루틴, 어린이(6~10세)부터 성인·선수준비반까지 수준에 맞춘 맞춤 지도로 시작합니다.</p>
       </header>
 
       <div class="bento">
@@ -783,8 +819,8 @@ ul{padding:0; list-style:none;}
         </article>
 
         <article class="card card-d reveal">
-          <h3>어린이부터 성인 입문·동호인까지</h3>
-          <p>6~7세부터 시작하는 어린이 레슨, 처음 시작하는 성인 입문, 동호인 레슨까지 수준에 맞춘 맞춤 레슨을 제공합니다.</p>
+          <h3>어린이·학생·성인·선수준비반 4개 반</h3>
+          <p>어린이(6~10세), 학생(11~18세), 성인 입문·동호인, 선수준비반까지 — 수준과 목표에 맞춘 맞춤 레슨을 제공합니다.</p>
         </article>
 
         <article class="card card-e reveal">
@@ -800,25 +836,69 @@ ul{padding:0; list-style:none;}
       <div class="prog-block">
         <div class="prog-block-head reveal">
           <h3>맞춤 레슨 프로그램</h3>
-          <p>어린이부터 성인 입문·동호인까지, 수준에 맞춰 지도합니다.</p>
+          <p>어린이(6~10세) · 학생(11~18세) · 성인 · 선수준비반 — 4개 반으로 수준에 맞춰 지도합니다.</p>
         </div>
         <div class="prog-grid">
-          <a class="prog reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
+          <a class="prog prog-kids reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
+            <div class="prog-top">
+              <span class="prog-age">6~10세</span>
+              <span class="prog-num" aria-hidden="true">01</span>
+            </div>
             <h4>어린이 레슨</h4>
-            <p>6~7세부터 시작하는 아이 눈높이 맞춤 레슨</p>
+            <p>처음 라켓을 잡는 아이도 괜찮아요. 아이 눈높이에 맞춰 기본 자세와 스윙을 재미있게 가르칩니다.</p>
+            <ul class="prog-tags">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>6세부터 시작</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>아이 눈높이 지도</li>
+            </ul>
             <span class="prog-cta">체험 레슨 신청 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
-          <a class="prog reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
-            <h4>성인 입문 레슨</h4>
-            <p>라켓을 처음 잡아도 괜찮아요. 기초부터 맞춤 레슨</p>
+          <a class="prog prog-student reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
+            <div class="prog-top">
+              <span class="prog-age">11~18세</span>
+              <span class="prog-num" aria-hidden="true">02</span>
+            </div>
+            <h4>학생 레슨</h4>
+            <p>기본기부터 랠리와 경기 감각까지, 성장 단계에 맞춰 체계적으로 지도합니다.</p>
+            <ul class="prog-tags">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>기본기·랠리</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>경기 감각</li>
+            </ul>
             <span class="prog-cta">체험 레슨 신청 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
-          <a class="prog reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
-            <h4>동호인 레슨</h4>
-            <p>구력과 목표에 맞춘 동호인 맞춤 레슨</p>
+          <a class="prog prog-adult reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
+            <div class="prog-top">
+              <span class="prog-age">성인 · 입문~동호인</span>
+              <span class="prog-num" aria-hidden="true">03</span>
+            </div>
+            <h4>성인 레슨</h4>
+            <p>처음 시작하는 입문자부터 동호인까지, 구력과 목표에 맞춰 1:1·2:1로 지도합니다.</p>
+            <ul class="prog-tags">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>성인 입문</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>동호인</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1:1·2:1 맞춤</li>
+            </ul>
+            <span class="prog-cta">체험 레슨 신청 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="prog prog-elite reveal" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">
+            <div class="prog-top">
+              <span class="prog-age">선수 지향</span>
+              <span class="prog-num" aria-hidden="true">04</span>
+            </div>
+            <h4>선수준비반 레슨</h4>
+            <p>더 높은 경기력을 목표로 하는 선수 준비 과정. 엘리트 선수 지도 경험을 갖춘 코치진이 기술과 경기 운영을 집중 지도합니다.</p>
+            <ul class="prog-tags">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>엘리트 선수 지도 코치진</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>경기력 향상</li>
+            </ul>
             <span class="prog-cta">체험 레슨 신청 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
+        <ul class="prog-common reveal">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>모든 반 공통 — 20분 집중 레슨 + 20분 무인 볼머신 (총 40분)</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>GPTCA Level C · Babolat Korea 후원 코치진이 직접 지도</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>라켓 무료 대여 · 주차 무료 · 샤워실·수건 무료</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>체험 예약금 10,000원 — 정규 등록 시 100% 환급</li>
+        </ul>
       </div>
     </div>
   </section>
