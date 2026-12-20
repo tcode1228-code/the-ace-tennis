@@ -486,6 +486,43 @@ ul{padding:0; list-style:none;}
   .comm-cta{grid-column:span 4;}
 }
 
+/* 페스티벌 사진 갤러리 */
+.fest-block{
+  margin-top:14px; padding:22px 0 16px; border-radius:22px;
+  background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.fest-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px 16px; flex-wrap:wrap; padding:0 20px;}
+.fest-tag{display:inline-flex; align-items:center; min-height:28px; padding:0 11px; border-radius:999px; background:var(--lime-soft); color:var(--green-deep); font-size:12.5px; font-weight:800; letter-spacing:.01em;}
+.fest-head h3{margin-top:8px; font-size:1.22rem; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all;}
+.fest-head p{margin-top:4px; font-size:14px; line-height:1.6; color:var(--ink-2); word-break:keep-all;}
+.fest-hint{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; white-space:nowrap;}
+.fest-hint .ico{width:15px; height:15px; color:var(--green);}
+.fest-rail{
+  display:flex; gap:10px; margin-top:14px; padding:2px 20px 10px;
+  overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:20px;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+  scrollbar-width:thin; scrollbar-color:rgba(18,38,31,.25) transparent;
+}
+.fest-rail::-webkit-scrollbar{height:6px;}
+.fest-rail::-webkit-scrollbar-track{background:transparent;}
+.fest-rail::-webkit-scrollbar-thumb{background:rgba(18,38,31,.22); border-radius:999px;}
+.fest-rail .shot{
+  flex:0 0 auto; width:auto; height:clamp(240px, 26vw, 320px); aspect-ratio:3/4;
+  border-radius:16px; scroll-snap-align:start;
+}
+.fest-rail .shot.wide{aspect-ratio:4/3;}
+.fest-rail .shot:focus-visible{outline-offset:-3px;}
+
+@media (min-width:760px){
+  .fest-block{margin-top:16px; padding:24px 0 18px;}
+  .fest-head, .fest-rail{padding-inline:24px;}
+  .fest-rail{scroll-padding-inline:24px; gap:12px;}
+}
+@media (min-width:1000px){
+  .fest-block{margin-top:20px;}
+  .fest-rail{gap:16px;}
+}
+
 /* ---------- 코트 시설 갤러리 ---------- */
 .gal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
 .shot{
@@ -1095,6 +1132,37 @@ ul{padding:0; list-style:none;}
           <a class="comm-tel" href="tel:010-8336-9289"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>010-8336-9289</a>
         </article>
       </div>
+
+      <div class="fest-block reveal">
+        <div class="fest-head">
+          <div>
+            <span class="fest-tag">2026년 4월 · 상반기 페스티벌</span>
+            <h3>아카데미 페스티벌 현장</h3>
+            <p>시상과 경품, 뒤풀이까지 — 상·하반기 연 2회 열리는 아카데미 페스티벌의 순간들.</p>
+          </div>
+          <p class="fest-hint"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>사진을 탭하면 크게 볼 수 있어요</p>
+        </div>
+        <div class="fest-rail" role="group" aria-label="2026년 4월 아카데미 페스티벌 사진 6장">
+          <button type="button" class="shot fest-shot wide" data-full="images/festival-2026-01.jpg" data-caption="2026년 4월 페스티벌 · 시상 진행">
+            <img src="images/festival-2026-01.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="2026년 4월 아카데미 페스티벌이 열린 실내 코트 전경과 시상식">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/festival-2026-02.jpg" data-caption="2026년 4월 페스티벌 · 레고 상품 수상 기념">
+            <img src="images/festival-2026-02.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="레고 상품을 들고 기념사진을 찍는 페스티벌 수상 회원들">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/festival-2026-03.jpg" data-caption="2026년 4월 페스티벌 · 선에스테스파 상품 수상 기념">
+            <img src="images/festival-2026-03.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="선에스테스파 상품을 받고 기념사진을 찍는 페스티벌 수상 회원들">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/festival-2026-04.jpg" data-caption="2026년 4월 페스티벌 · 참가 회원 기념사진">
+            <img src="images/festival-2026-04.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="경품을 들고 기념사진을 찍는 페스티벌 참가 회원들">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/festival-2026-05.jpg" data-caption="2026년 4월 페스티벌 · 경품 당첨 세리머니">
+            <img src="images/festival-2026-05.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="경품에 당첨되어 포즈를 취한 페스티벌 참가 회원">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/festival-2026-06.jpg" data-caption="2026년 4월 페스티벌 · 뒤풀이 단체사진">
+            <img src="images/festival-2026-06.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="2026년 4월 아카데미 페스티벌 뒤풀이 단체사진">
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1231,7 +1299,7 @@ ul{padding:0; list-style:none;}
 <!-- ================= 갤러리 라이트박스 ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <div class="lb-top">
-    <span class="lb-count" id="lb-count" aria-live="polite">1 / 5</span>
+    <span class="lb-count" id="lb-count" aria-live="polite">1 / 11</span>
     <button type="button" class="lb-btn" id="lb-close" aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="lb-stage">
