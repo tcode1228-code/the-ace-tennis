@@ -1382,6 +1382,7 @@ html.nm-open, html.nm-open body{overflow:hidden;}
         3) data-photos 에 사진 경로를 | 로 구분해 적고(여러 장 가능), data-captions 에 사진 설명을 같은 순서로 적습니다.
         4) 카드 안 썸네일 <img> · .news-title · .news-excerpt(짧은 요약)를 바꾸고,
            카드 맨 아래 <div class="news-full" hidden> 안에 전체 일기 글을 씁니다.
+        5) 모달 하단(.nm-foot)에도 인스타그램 원본 버튼(.nm-ig)을 하나 더 추가하고 href 에 같은 인스타 주소를 넣습니다. (카드의 data-ig 와 같은 주소의 버튼만 모달에서 보입니다.)
         · 썸네일은 4:5 비율입니다. 세로 사진은 <span class="news-thumb"> 그대로,
           가로 사진이나 포스터는 class="news-thumb news-thumb-contain" 으로 두고 img 두 장(thumb-bg + thumb-fg)을 넣어
           잘리지 않고 여백과 함께 전체가 보이게 합니다.
@@ -1661,7 +1662,10 @@ html.nm-open, html.nm-open body{overflow:hidden;}
       <h3 class="nm-title" id="nm-title"></h3>
       <div class="nm-body" id="nm-body" tabindex="0"></div>
       <div class="nm-foot">
-        <a class="btn btn-green nm-ig" id="nm-ig" href="https://www.instagram.com/the_ace_tennis/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>인스타그램 원본 글 보기</a>
+        <!-- 카드의 data-ig 와 href 가 같은 버튼이 모달에서 보입니다. 새 소식의 인스타 주소를 아래에도 하나 더 추가하세요. -->
+        <a class="btn btn-green nm-ig" href="https://www.instagram.com/p/DhJyVWlAUQm/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>인스타그램 원본 글 보기</a>
+        <a class="btn btn-green nm-ig" href="https://www.instagram.com/the_ace_tennis/p/DhJoFvdAkqs/" target="_blank" rel="noopener" hidden><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>인스타그램 원본 글 보기</a>
+        <a class="btn btn-green nm-ig" href="https://www.instagram.com/the_ace_tennis/p/DhJpnQpEhhH/" target="_blank" rel="noopener" hidden><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>인스타그램 원본 글 보기</a>
         <a class="nm-follow" href="https://www.instagram.com/the_ace_tennis/" target="_blank" rel="noopener">@the_ace_tennis 팔로우하고 소식 받기</a>
       </div>
     </div>
@@ -1777,7 +1781,7 @@ html.nm-open, html.nm-open body{overflow:hidden;}
   var nmMeta = document.getElementById('nm-meta');
   var nmTitle = document.getElementById('nm-title');
   var nmBody = document.getElementById('nm-body');
-  var nmIg = document.getElementById('nm-ig');
+  var nmIgs = Array.prototype.slice.call(modal.querySelectorAll('.nm-ig'));
   var nmClose = document.getElementById('nm-close');
   var photos = [], captions = [], cur = 0, lastFocus = null;
 
@@ -1814,8 +1818,8 @@ html.nm-open, html.nm-open body{overflow:hidden;}
     var full = card.querySelector('.news-full');
     nmBody.innerHTML = full ? full.innerHTML : '';
     nmBody.scrollTop = 0;
-    var ig = card.getAttribute('data-ig');
-    if (ig) { nmIg.href = ig; nmIg.hidden = false; } else { nmIg.hidden = true; }
+    var ig = card.getAttribute('data-ig') || '';
+    nmIgs.forEach(function(a){ a.hidden = !(ig && a.getAttribute('href') === ig); });
     var multi = photos.length > 1;
     nmPrev.hidden = !multi;
     nmNext.hidden = !multi;
