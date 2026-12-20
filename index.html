@@ -414,6 +414,9 @@ ul{padding:0; list-style:none;}
 .pg-time{display:flex; align-items:flex-start; gap:6px; margin-top:5px; font-size:12.5px; font-weight:600; line-height:1.5; color:var(--ink-2); word-break:keep-all;}
 .pg-time .ico{width:15px; height:15px; margin-top:2px; color:var(--green);}
 .pg-vat{margin-top:8px; text-align:right; font-size:12px; font-weight:600; color:var(--ink-2);}
+.pg-time strong{font-weight:800; color:var(--ink);}
+.pg-note{margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--lime-soft); border:1px solid #D9EE9B; font-size:12.5px; font-weight:600; line-height:1.5; color:#3C5237; word-break:keep-all;}
+.pg-note strong{font-weight:800; color:var(--ink);}
 .pg-items{display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px;}
 .pg-item{padding:2px 14px 0; border-radius:16px; background:var(--ivory); border:1px solid var(--line);}
 .pg-item-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding-top:11px;}
@@ -716,6 +719,77 @@ html.nm-open, html.nm-open body{overflow:hidden;}
 }
 @keyframes nmUp{from{opacity:0; transform:translateY(28px);} to{opacity:1; transform:none;}}
 
+/* ---------- 회원들의 솔직 리뷰 (네이버 플레이스 영수증 인증) ---------- */
+.reviews{
+  position:relative;
+  background:
+    radial-gradient(760px 440px at 100% 0%, rgba(210,244,84,.24) 0%, rgba(210,244,84,0) 62%),
+    radial-gradient(620px 420px at 0% 100%, rgba(21,101,192,.07) 0%, rgba(21,101,192,0) 60%),
+    linear-gradient(180deg, #F3FAF6 0%, #E6F3ED 100%);
+}
+.rv-summary{
+  display:grid; gap:14px; margin-bottom:clamp(20px, 2.6vw, 30px);
+  padding:clamp(18px, 2.2vw, 26px); border-radius:24px;
+  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.rv-like-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+.rv-like-head span{font-size:12.5px; font-weight:700; color:var(--green);}
+.rv-keywords{display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px;}
+.rv-keywords li{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:9px 13px; border-radius:12px; background:var(--ivory); border:1px solid var(--line);
+  font-size:13.5px; font-weight:700; color:var(--ink); word-break:keep-all;
+}
+.rv-keywords li:first-child{background:var(--lime-soft); border-color:#D9EE9B;}
+.rv-kw-count{font-family:var(--font-disp); font-size:19px; font-weight:700; letter-spacing:.02em; line-height:1; color:var(--green);}
+.rv-naver{display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--line);}
+.rv-naver-mark{display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:10px; background:#03C75A; color:#fff; font-family:var(--font-disp); font-size:21px; font-weight:800; line-height:1;}
+.rv-naver p{font-size:13.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all;}
+.rv-naver strong{font-weight:800; color:var(--ink);}
+.rv-naver small{font-size:12px; color:var(--ink-2);}
+@media (min-width:640px){
+  .rv-keywords{grid-template-columns:1fr 1fr;}
+}
+@media (min-width:980px){
+  .rv-summary{grid-template-columns:1.7fr 1fr; align-items:center; gap:28px;}
+  .rv-naver{padding-top:0; padding-left:26px; border-top:0; border-left:1px solid var(--line);}
+}
+
+.rv-grid{display:grid; grid-template-columns:1fr; gap:14px;}
+.rv-card{
+  position:relative; display:flex; flex-direction:column; gap:12px;
+  padding:clamp(20px, 2.2vw, 26px); border-radius:22px;
+  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.rv-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px;}
+.rv-who{display:flex; align-items:center; gap:10px; min-width:0;}
+.rv-avatar{display:grid; place-items:center; width:38px; height:38px; flex:none; border-radius:50%; background:var(--mint); color:var(--green); font-size:15px; font-weight:800; line-height:1;}
+.rv-nick{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3; color:var(--ink);}
+.rv-date{display:block; font-size:12.5px; font-weight:600; line-height:1.4; color:var(--ink-2); word-break:keep-all;}
+.rv-badge{
+  display:inline-flex; align-items:center; gap:5px; min-height:26px; padding:0 10px; border-radius:999px;
+  background:var(--lime-soft); border:1px solid #D9EE9B; color:#3E5A0E;
+  font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+}
+.rv-badge .ico{width:14px; height:14px;}
+.rv-stars{display:flex; align-items:center; gap:6px; font-size:14px; line-height:1; letter-spacing:.08em; color:#EEA800;}
+.rv-stars em{font-style:normal; font-family:var(--font-disp); font-size:15px; font-weight:700; letter-spacing:.03em; color:var(--ink-2);}
+.rv-text{font-size:15px; line-height:1.72; font-weight:600; color:var(--ink); word-break:keep-all;}
+.rv-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:2px;}
+.rv-tags li{
+  display:inline-flex; align-items:center; padding:5px 9px; border-radius:8px;
+  background:var(--ivory); border:1px solid var(--line);
+  font-size:12px; font-weight:700; color:var(--ink-2); white-space:nowrap;
+}
+@media (min-width:720px){
+  .rv-grid{grid-template-columns:1fr 1fr; gap:16px;}
+}
+@media (min-width:1020px){
+  .rv-grid{grid-template-columns:repeat(3, 1fr); gap:18px;}
+}
+.rv-foot{display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:clamp(22px, 3vw, 32px); text-align:center;}
+.rv-foot-note{font-size:12.5px; color:var(--ink-2); word-break:keep-all;}
+
 /* ---------- 코트 시설 갤러리 ---------- */
 .gal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
 .shot{
@@ -953,6 +1027,7 @@ html.nm-open, html.nm-open body{overflow:hidden;}
       <a href="#pricing">가격</a>
       <a href="#community">커뮤니티</a>
       <a href="#news">소식</a>
+      <a href="#reviews">리뷰</a>
       <a href="#gallery">시설</a>
       <a href="#visit">이용안내</a>
     </nav>
@@ -1219,17 +1294,18 @@ html.nm-open, html.nm-open body{overflow:hidden;}
               <div class="pg-head">
                 <h4 id="pg-freelancer">프리랜서 쿠폰 레슨 프로그램</h4>
               </div>
-              <p class="pg-time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>평일 09:00~18:00 / 주말 13:00~20:00</span></p>
+              <p class="pg-time"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>평일·주말 <strong>언제든 비어 있는 타임</strong>에 자유롭게 예약·사용 가능 (시간대 제한 없음)</span></p>
+              <p class="pg-note"><strong>주 횟수 제한 없이 28일 내 4회권 / 8회권 자유 소진</strong> — 주 1회·주 2회 같은 횟수 개념 없이, 28일 안에 원하는 날 원하는 만큼 사용합니다.</p>
               <div class="pg-items">
                 <div class="pg-item">
                   <p class="pg-item-head"><strong>1:1 레슨</strong><span>레슨 20분 + 스크린테니스 20분</span></p>
                   <ul class="price-list">
                     <li>
-                      <div class="pl-name"><strong>주 1회</strong><span>총 4회</span></div>
+                      <div class="pl-name"><strong>4회권</strong><span>28일 내 자유 소진</span></div>
                       <div class="pl-price"><span class="price-was">₩190,000</span><span class="price-value">₩150,000</span></div>
                     </li>
                     <li>
-                      <div class="pl-name"><strong>주 2회</strong><span>총 8회</span></div>
+                      <div class="pl-name"><strong>8회권</strong><span>28일 내 자유 소진</span></div>
                       <div class="pl-price"><span class="price-was">₩300,000</span><span class="price-value">₩260,000</span></div>
                     </li>
                   </ul>
@@ -1238,11 +1314,11 @@ html.nm-open, html.nm-open body{overflow:hidden;}
                   <p class="pg-item-head"><strong>2:1 레슨</strong><span>레슨 20분 + 스크린테니스 20분</span></p>
                   <ul class="price-list">
                     <li>
-                      <div class="pl-name"><strong>주 1회</strong><span>총 4회</span></div>
+                      <div class="pl-name"><strong>4회권</strong><span>28일 내 자유 소진</span></div>
                       <div class="pl-price"><span class="price-was">₩150,000</span><span class="price-value">₩110,000</span></div>
                     </li>
                     <li>
-                      <div class="pl-name"><strong>주 2회</strong><span>총 8회</span></div>
+                      <div class="pl-name"><strong>8회권</strong><span>28일 내 자유 소진</span></div>
                       <div class="pl-price"><span class="price-was">₩210,000</span><span class="price-value">₩170,000</span></div>
                     </li>
                   </ul>
@@ -1487,6 +1563,177 @@ html.nm-open, html.nm-open body{overflow:hidden;}
     </div>
   </section>
 
+  <!-- ================= 회원들의 솔직 리뷰 (네이버 플레이스 영수증 인증) ================= -->
+  <section id="reviews" class="section reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <header class="sec-head reveal">
+        <h2 id="reviews-title"><svg class="h-ball" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-ball"/></svg>회원들의 솔직 리뷰</h2>
+        <p class="sec-lead">네이버 플레이스에 <strong>방문 영수증 인증</strong>으로 남겨 주신 회원님들의 리뷰입니다. 레슨, 코치진, 실내 시설 — 직접 경험한 이야기를 원문 그대로 담았습니다.</p>
+      </header>
+
+      <!-- 네이버 플레이스 평가 키워드 · 리뷰 현황 -->
+      <div class="rv-summary reveal">
+        <div class="rv-like">
+          <p class="rv-like-head">이런 점이 좋았어요 <span>키워드 선택 253명 참여</span></p>
+          <ul class="rv-keywords">
+            <li><span class="rv-kw-name">맞춤 지도를 잘해줘요</span><span class="rv-kw-count">222</span></li>
+            <li><span class="rv-kw-name">선생님이 열정적이에요</span><span class="rv-kw-count">188</span></li>
+            <li><span class="rv-kw-name">연습공간이 잘 되어있어요</span><span class="rv-kw-count">134</span></li>
+            <li><span class="rv-kw-name">관리가 잘 되어있어요</span><span class="rv-kw-count">96</span></li>
+            <li><span class="rv-kw-name">공간이 넓어요</span><span class="rv-kw-count">95</span></li>
+            <li><span class="rv-kw-name">수업이 체계적이에요</span><span class="rv-kw-count">93</span></li>
+            <li><span class="rv-kw-name">주차하기 편해요</span><span class="rv-kw-count">88</span></li>
+            <li><span class="rv-kw-name">연습 시간이 자유로워요</span><span class="rv-kw-count">58</span></li>
+            <li><span class="rv-kw-name">가격이 합리적이에요</span><span class="rv-kw-count">42</span></li>
+            <li><span class="rv-kw-name">층고가 높아요</span><span class="rv-kw-count">31</span></li>
+          </ul>
+        </div>
+        <div class="rv-naver">
+          <span class="rv-naver-mark" aria-hidden="true">N</span>
+          <p><strong>네이버 플레이스 방문자 리뷰 343개</strong><br>블로그 리뷰 239개 · 총 582개<br><small>2026.12.20 조회 기준</small></p>
+        </div>
+      </div>
+
+      <div class="rv-grid">
+        <!-- 리뷰 1 · 먼지모찌 · 2026.12.10 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">먼</span>
+              <div>
+                <strong class="rv-nick">먼지모찌</strong>
+                <span class="rv-date">2026.12.10 (목) 방문 · 1번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">테니스 다시 시작했는데 쌤이 친절하게 잘 가르쳐줍니다! 꾸준히 오래 배워보고싶어요!</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>연습공간이 잘 되어있어요</li>
+            <li>주차하기 편해요</li>
+            <li>관리가 잘 되어있어요</li>
+            <li>시설이 깔끔해요</li>
+          </ul>
+        </article>
+
+        <!-- 리뷰 2 · echijen0306 · 2026.12.03 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">e</span>
+              <div>
+                <strong class="rv-nick">echijen0306</strong>
+                <span class="rv-date">2026.12.03 (목) 방문 · 1번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">시설도 좋고 직원 분, 선생님 모두 친절해서 잘 이용하고 있어요.</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>선생님이 열정적이에요</li>
+            <li>수업이 체계적이에요</li>
+          </ul>
+        </article>
+
+        <!-- 리뷰 3 · sbi**** · 2026.11.29 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">s</span>
+              <div>
+                <strong class="rv-nick">sbi****</strong>
+                <span class="rv-date">2026.11.29 (일) 방문 · 1번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">선생님들이 다들 너무 친절하세요!! 레슨선생님뿐만아니라 다른분들도 다 잘 챙겨주셔서 테니스 처음 배우는데도 무섭거나 어렵지않고 편안하게 칠수있는것같아요 시설도 깨끗하고 24시간 연습이 가능해서 좋아요👍👍</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>선생님이 열정적이에요</li>
+            <li>연습 시간이 자유로워요</li>
+            <li>수업이 체계적이에요</li>
+            <li>관리가 잘 되어있어요</li>
+          </ul>
+        </article>
+
+        <!-- 리뷰 4 · SHY99 · 2026.11.29 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">S</span>
+              <div>
+                <strong class="rv-nick">SHY99</strong>
+                <span class="rv-date">2026.11.29 (일) 방문 · 1번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">코치님께서 초보자 눈높이에 맞춰 기초부터 정말 꼼꼼하고 친절하게 알려주십니다. 제 스윙 자세에서 부족한 부분을 정확히 짚어주셔서 매 수업마다 실력이 느는 게 느껴져요. 항상 밝은 에너지로 칭찬과 격려를 아끼지 않으셔서 레슨 시간이 너무 즐겁습니다. 테니스 입문하시는 분들께 강력 추천합니다!</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>선생님이 열정적이에요</li>
+            <li>수업이 체계적이에요</li>
+            <li>연습공간이 잘 되어있어요</li>
+          </ul>
+        </article>
+
+        <!-- 리뷰 5 · EMMa · 2026.11.24 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">E</span>
+              <div>
+                <strong class="rv-nick">EMMa</strong>
+                <span class="rv-date">2026.11.24 (화) 방문 · 2번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">오랜만에 다시 왔는데, 코치님이 여전히 잘 가르쳐주십니다! 풀코트에서 배울수있어서 좋아요😄</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>연습공간이 잘 되어있어요</li>
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>공간이 넓어요</li>
+            <li>대여장비 상태가 좋아요</li>
+          </ul>
+        </article>
+
+        <!-- 리뷰 6 · 푸드마스터koko · 2026.07.01 -->
+        <article class="rv-card reveal">
+          <div class="rv-top">
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">푸</span>
+              <div>
+                <strong class="rv-nick">푸드마스터koko</strong>
+                <span class="rv-date">2026.07.01 (수) 방문 · 1번째 방문</span>
+              </div>
+            </div>
+            <span class="rv-badge"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버 영수증 인증</span>
+          </div>
+          <p class="rv-stars" role="img" aria-label="별점 5점"><span aria-hidden="true">★★★★★</span><em>5.0</em></p>
+          <p class="rv-text">머신볼 연습도 좋고 샘들 레슨도 잘해쥬세요!</p>
+          <ul class="rv-tags" aria-label="리뷰 키워드">
+            <li>맞춤 지도를 잘해줘요</li>
+            <li>선생님이 열정적이에요</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="rv-foot reveal">
+        <a class="btn btn-green rv-more" href="https://m.place.naver.com/place/1807600720/review/visitor" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>네이버 플레이스 리뷰 전체 보기</a>
+        <p class="rv-foot-note">버튼을 누르면 네이버 플레이스의 더에이스테니스 방문자 리뷰 페이지로 이동해요.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 코트 시설 갤러리 ================= -->
   <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
     <div class="container">
@@ -1593,6 +1840,7 @@ html.nm-open, html.nm-open body{overflow:hidden;}
           <a href="#pricing">가격 안내</a>
           <a href="#community">커뮤니티</a>
           <a href="#news">소식</a>
+          <a href="#reviews">회원 리뷰</a>
           <a href="#gallery">코트 시설</a>
           <a href="#visit">이용 안내</a>
         </nav>
