@@ -535,10 +535,26 @@ ul{padding:0; list-style:none;}
 }
 .fest-rail .shot.wide{aspect-ratio:4/3;}
 .fest-rail .shot:focus-visible{outline-offset:-3px;}
+.fest-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding:0 20px;}
+.fest-tab{
+  display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; border-radius:999px;
+  border:1.5px solid var(--line-strong); background:var(--paper); color:var(--ink);
+  font-family:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; cursor:pointer;
+  transition:background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.fest-tab span{font-family:var(--font-disp); font-size:13.5px; font-weight:700; letter-spacing:.05em; color:var(--ink-2);}
+.fest-tab:hover{border-color:var(--green); color:var(--green);}
+.fest-tab:hover span{color:var(--green);}
+.fest-tab.is-on{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 10px 22px rgba(11,107,79,.22);}
+.fest-tab.is-on span{color:var(--lime);}
+.fest-tab:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+.fest-rail[hidden]{display:none;}
+.fest-desc[hidden]{display:none;}
 
 @media (min-width:760px){
   .fest-block{margin-top:16px; padding:24px 0 18px;}
-  .fest-head, .fest-rail{padding-inline:24px;}
+  .fest-head, .fest-tabs, .fest-rail{padding-inline:24px;}
   .fest-rail{scroll-padding-inline:24px; gap:12px;}
 }
 @media (min-width:1000px){
@@ -1888,13 +1904,18 @@ html.cm-open, html.cm-open body{overflow:hidden;}
       <div class="fest-block reveal">
         <div class="fest-head">
           <div>
-            <span class="fest-tag">2026년 10월 · 더에이스 테니스 페스티벌</span>
+            <span class="fest-tag">아카데미 페스티벌 갤러리</span>
             <h3>아카데미 페스티벌 현장</h3>
-            <p>7 코치 · 7 팀 풀리그와 시상, 경품, 뒤풀이까지 — 2026년 10월 17일 더에이스 테니스 페스티벌의 순간들.</p>
+            <p class="fest-desc" id="fest-desc-2026">7 코치 · 7 팀 풀리그와 시상, 경품, 뒤풀이까지 — 2026년 10월 17일 더에이스 테니스 페스티벌의 순간들.</p>
+            <p class="fest-desc" id="fest-desc-2025" hidden>축제가 열린 야외 코트 — 2025년 11월 더에이스 테니스 페스티벌의 순간들.</p>
           </div>
           <p class="fest-hint"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>사진을 탭하면 크게 볼 수 있어요</p>
         </div>
-        <div class="fest-rail" role="group" aria-label="2026년 10월 아카데미 페스티벌 사진 14장">
+        <div class="fest-tabs" role="tablist" aria-label="페스티벌 갤러리 연도 선택">
+          <button type="button" class="fest-tab is-on" role="tab" id="fest-tab-2026" aria-selected="true" aria-controls="fest-panel-2026" data-desc="fest-desc-2026">2026년 10월 <span>14컷</span></button>
+          <button type="button" class="fest-tab" role="tab" id="fest-tab-2025" aria-selected="false" aria-controls="fest-panel-2025" data-desc="fest-desc-2025" tabindex="-1">2025년 11월 <span>9컷</span></button>
+        </div>
+        <div class="fest-rail" id="fest-panel-2026" role="tabpanel" aria-labelledby="fest-tab-2026" aria-label="2026년 10월 아카데미 페스티벌 사진 14장">
           <button type="button" class="shot fest-shot" data-full="images/festival-2026-07.jpg" data-caption="2026년 10월 페스티벌 · THE ACE TENNIS FESTIVAL 현수막">
             <img src="images/festival-2026-07.jpg" width="900" height="1599" loading="lazy" decoding="async" alt="THE ACE TENNIS FESTIVAL 2026.10.17 현수막이 놓인 야외 코트">
           </button>
@@ -1938,7 +1959,36 @@ html.cm-open, html.cm-open body{overflow:hidden;}
             <img src="images/festival-2026-06.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="2026년 10월 아카데미 페스티벌 뒤풀이 단체사진">
           </button>
         </div>
-      </div>      </div>
+        <div class="fest-rail" id="fest-panel-2025" role="tabpanel" aria-labelledby="fest-tab-2025" aria-label="2025년 11월 아카데미 페스티벌 사진 9장" hidden>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-01.jpg" data-caption="2025년 11월 페스티벌 · THE ACE FESTIVAL 현수막">
+            <img src="images/fest-2025-11-01.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="THE ACE FESTIVAL 현수막이 걸려 있는 야외 코트">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-02.jpg" data-caption="2025년 11월 페스티벌 · 야외 코트 복식 경기">
+            <img src="images/fest-2025-11-02.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="야외 코트에서 복식 경기가 열리는 전경과 코트 펜스 배너">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-03.jpg" data-caption="2025년 11월 페스티벌 · 펜스 위 단체 V샷">
+            <img src="images/fest-2025-11-03.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="펜스 위에서 브이를 하며 함께 웃는 회원들">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-04.jpg" data-caption="2025년 11월 페스티벌 · 서브 토스">
+            <img src="images/fest-2025-11-04.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="THE ACE 네트 배너 앞에서 서브 토스를 올리는 회원">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-05.jpg" data-caption="2025년 11월 페스티벌 · 리턴 스냅">
+            <img src="images/fest-2025-11-05.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="챙 모자를 쓰고 리턴을 준비하는 회원의 스냅">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-06.jpg" data-caption="2025년 11월 페스티벌 · 선글라스 서브 토스">
+            <img src="images/fest-2025-11-06.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="선글라스를 쓰고 서브 토스를 올리는 회원">
+          </button>
+          <button type="button" class="shot fest-shot wide" data-full="images/fest-2025-11-07.jpg" data-caption="2025년 11월 페스티벌 · 환하게 웃는 한 컷">
+            <img src="images/fest-2025-11-07.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="라켓을 들고 환하게 웃는 회원">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/fest-2025-11-08.jpg" data-caption="2025년 11월 페스티벌 · 코트 위 포트레이트">
+            <img src="images/fest-2025-11-08.jpg" width="900" height="1600" loading="lazy" decoding="async" alt="라켓을 들고 코트에 선 회원의 포트레이트">
+          </button>
+          <button type="button" class="shot fest-shot" data-full="images/fest-2025-11-09.jpg" data-caption="2025년 11월 페스티벌 · 서브 토스 포트레이트">
+            <img src="images/fest-2025-11-09.jpg" width="900" height="1600" loading="lazy" decoding="async" alt="높이 손을 뻗어 서브 토스를 올리는 회원의 포트레이트">
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2060,6 +2110,32 @@ html.cm-open, html.cm-open body{overflow:hidden;}
           <div class="news-full" hidden>
             <p>7명의 코치, 7개의 팀이 함께 뛴 <strong>2026년 10월 더에이스 테니스 페스티벌</strong> 현장입니다.</p>
             <p>풀리그 경기마다 코트 위에서 땀 흘리고, 펜스 너머로 서로 응원하며 웃음이 끊이지 않았던 하루였습니다. 초보자도 경기만 할 줄 알면 누구나 함께할 수 있는 페스티벌! 푸짐한 시상과 경품 이벤트, 그리고 유쾌한 뒤풀이까지 — 코트 밖에서도 하나 되는 아카데미였습니다.</p>
+            <p>사계절 쾌적한 실내 코트에서 레슨부터 페스티벌·동호회까지 함께 즐겨 보세요.</p>
+          </div>
+        </article>
+
+        <!-- 소식 4 · 2025.11 · 페스티벌 -->
+        <article class="news-card reveal" data-news
+          data-date="2025.11" data-tag="페스티벌"
+          data-title="2025 11월 더에이스 테니스 페스티벌"
+          data-photos="images/fest-2025-11-01.jpg|images/fest-2025-11-02.jpg|images/fest-2025-11-03.jpg|images/fest-2025-11-04.jpg|images/fest-2025-11-05.jpg|images/fest-2025-11-06.jpg|images/fest-2025-11-07.jpg|images/fest-2025-11-08.jpg|images/fest-2025-11-09.jpg"
+          data-captions="2025년 11월 페스티벌 · THE ACE FESTIVAL 현수막|2025년 11월 페스티벌 · 야외 코트 복식 경기|2025년 11월 페스티벌 · 펜스 위 단체 V샷|2025년 11월 페스티벌 · 서브 토스|2025년 11월 페스티벌 · 리턴 스냅|2025년 11월 페스티벌 · 선글라스 서브 토스|2025년 11월 페스티벌 · 환하게 웃는 한 컷|2025년 11월 페스티벌 · 코트 위 포트레이트|2025년 11월 페스티벌 · 서브 토스 포트레이트">
+          <button type="button" class="news-open" aria-label="2025 11월 더에이스 테니스 페스티벌 소식 자세히 보기">
+            <span class="news-thumb news-thumb-contain">
+              <img class="thumb-bg" src="images/fest-2025-11-01.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="thumb-fg" src="images/fest-2025-11-01.jpg" width="1200" height="675" alt="THE ACE FESTIVAL 현수막이 걸려 있는 야외 코트" loading="lazy" decoding="async">
+              <span class="news-count"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>사진 9장</span>
+            </span>
+            <span class="news-body">
+              <span class="news-meta"><span class="news-date">2025.11</span><span class="news-tag">페스티벌</span></span>
+              <span class="news-title">2025 11월 더에이스 테니스 페스티벌</span>
+              <span class="news-excerpt">THE ACE FESTIVAL 현수막이 걸린 야외 코트에서 — 서브와 리턴, 펜스 위 단체 응원과 환한 미소까지 담은 2025년 11월 페스티벌의 순간들.</span>
+              <span class="news-read">일기 전체 읽기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </span>
+          </button>
+          <div class="news-full" hidden>
+            <p>축제가 열린 야외 코트, <strong>2025년 11월 더에이스 테니스 페스티벌</strong> 현장입니다.</p>
+            <p><strong>THE ACE FESTIVAL</strong> 현수막 아래에서 펼쳐진 복식 경기와 서브·리턴의 순간, 그리고 펜스 위에서 함께 브이를 하며 웃은 회원들의 모습을 모았습니다.</p>
             <p>사계절 쾌적한 실내 코트에서 레슨부터 페스티벌·동호회까지 함께 즐겨 보세요.</p>
           </div>
         </article>
@@ -2691,6 +2767,37 @@ html.cm-open, html.cm-open body{overflow:hidden;}
   document.addEventListener('keydown', function(e){
     if (modal.hidden) { return; }
     if (e.key === 'Escape') { closeCoach(); }
+  });
+})();
+</script>
+<script>
+/* 아카데미 페스티벌 갤러리 — 연도별 탭 전환 */
+(function(){
+  'use strict';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.fest-tab'));
+  if (!tabs.length) { return; }
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; }
+      var desc = document.getElementById(t.getAttribute('data-desc'));
+      if (desc) { desc.hidden = !on; }
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ select(tab); });
+    tab.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      }
+    });
   });
 })();
 </script>
