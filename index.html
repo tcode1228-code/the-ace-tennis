@@ -2783,7 +2783,12 @@ html.cm-open, html.cm-open body{overflow:hidden;}
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
       var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) { panel.hidden = !on; }
+      if (panel) {
+        panel.hidden = !on;
+        if (on) {
+          Array.prototype.forEach.call(panel.querySelectorAll('img[loading="lazy"]'), function(img){ img.loading = 'eager'; });
+        }
+      }
       var desc = document.getElementById(t.getAttribute('data-desc'));
       if (desc) { desc.hidden = !on; }
     });
