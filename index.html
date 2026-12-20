@@ -467,13 +467,23 @@ ul{padding:0; list-style:none;}
 .comm-cta a.comm-tel{display:inline-flex; align-items:center; gap:7px; min-height:44px; margin-top:2px; font-family:var(--font-disp); font-size:1.7rem; font-weight:700; letter-spacing:.03em; color:var(--green); text-decoration:none;}
 .comm-cta a.comm-tel .ico{width:19px; height:19px;}
 .comm-cta a.comm-tel:hover{text-decoration:underline; text-underline-offset:4px;}
+.comm-photo{padding:0; gap:0;}
+.comm-photo .shot{border-radius:0; aspect-ratio:4/3; background:#CFE0EA;}
+.comm-photo .shot img{object-position:50% 100%;}
+.comm-photo .shot:focus-visible{outline-offset:-4px;}
+.comm-photo-body{display:flex; flex-direction:column; gap:6px; padding:20px 24px 24px;}
 
-@media (min-width:760px){ .comm-grid{grid-template-columns:1fr 1fr; gap:16px;} .comm-main{grid-column:1 / -1;} }
+@media (min-width:760px){
+  .comm-grid{grid-template-columns:1fr 1fr; gap:16px;}
+  .comm-main, .comm-photo, .comm-cta{grid-column:1 / -1;}
+  .comm-photo .shot{aspect-ratio:16/10;}
+}
 @media (min-width:1000px){
   .comm-grid{grid-template-columns:repeat(12, 1fr); gap:20px;}
   .comm-main{grid-column:span 6; grid-row:span 2;}
-  .comm-small{grid-column:span 3;}
-  .comm-cta{grid-column:span 3;}
+  .comm-photo{grid-column:span 6; grid-row:span 2;}
+  .comm-small{grid-column:span 4;}
+  .comm-cta{grid-column:span 4;}
 }
 
 /* ---------- 코트 시설 갤러리 ---------- */
@@ -1055,16 +1065,22 @@ ul{padding:0; list-style:none;}
           </svg>
         </article>
 
-        <article class="comm-card comm-small reveal">
-          <p class="comm-num">연 2회</p>
-          <h3>아카데미 페스티벌</h3>
-          <p>상·하반기 아카데미 페스티벌</p>
+        <article class="comm-card comm-photo reveal">
+          <button type="button" class="shot comm-photo-shot" data-full="images/community-gangseo-cup.jpg" data-caption="강서구청장배 테니스 연합회 대회 참가">
+            <img src="images/community-gangseo-cup.jpg" width="960" height="810" loading="lazy" decoding="async" alt="강서구청장배 테니스 연합회 대회에 참가한 더에이스테니스 아카데미 회원과 코치 단체 사진">
+            <span class="shot-cap"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>크게 보기</span>
+          </button>
+          <div class="comm-photo-body">
+            <p class="comm-num">연 2회</p>
+            <h3>강서구 테니스 연합회 대회</h3>
+            <p>강서구청장배 테니스 연합회 대회 참가</p>
+          </div>
         </article>
 
         <article class="comm-card comm-small reveal">
           <p class="comm-num">연 2회</p>
-          <h3>강서구 테니스 연합회 대회</h3>
-          <p>강서구 테니스 연합회 대회 참가</p>
+          <h3>아카데미 페스티벌</h3>
+          <p>상·하반기 아카데미 페스티벌</p>
         </article>
 
         <article class="comm-card comm-small reveal">
@@ -1213,9 +1229,9 @@ ul{padding:0; list-style:none;}
 </nav>
 
 <!-- ================= 갤러리 라이트박스 ================= -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="코트 시설 사진 크게 보기" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
   <div class="lb-top">
-    <span class="lb-count" id="lb-count" aria-live="polite">1 / 4</span>
+    <span class="lb-count" id="lb-count" aria-live="polite">1 / 5</span>
     <button type="button" class="lb-btn" id="lb-close" aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="lb-stage">
