@@ -459,7 +459,7 @@ ul{padding:0; list-style:none;}
 .comm-poster{padding:0; gap:0;}
 .comm-poster .comm-poster-shot{border-radius:0; aspect-ratio:2/3; max-height:560px; background:#0A2029;}
 .comm-poster-shot .poster-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(26px) saturate(1.15) brightness(.6); transform:scale(1.25);}
-.comm-poster-shot .poster-fg{position:absolute; inset:12px 12px 50px; width:auto; height:auto; object-fit:contain; filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));}
+.comm-poster-shot .poster-fg{position:absolute; top:12px; left:12px; width:calc(100% - 24px); height:calc(100% - 62px); object-fit:contain; filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));}
 .comm-poster-shot:hover .poster-fg, .comm-poster-shot:active .poster-fg{transform:none;}
 .comm-poster-shot:hover .poster-bg{transform:scale(1.3);}
 .comm-poster-shot:focus-visible{outline-offset:-4px;}
