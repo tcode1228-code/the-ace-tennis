@@ -4,8 +4,9 @@
 <body><iframe id="p" title="더에이스테니스 v2 프리뷰"></iframe>
 <script>
 var q=new URLSearchParams(location.search);
-var w=q.get('w')||'390', h=q.get('h')||'844', sec=q.get('sec');
+var w=q.get('w')||'390', h=q.get('h')||'844', sec=q.get('sec'), y=q.get('y');
 var f=document.getElementById('p');
 f.style.width=w+'px'; f.style.height=h+'px';
 f.src='https://tcode1228-code.github.io/the-ace-tennis/?v='+Date.now()+(sec?('#'+sec):'');
+if(y!==null){ f.addEventListener('load', function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0, parseInt(y,10)); }catch(e){} }, 500); }); }
 </script></body></html>
