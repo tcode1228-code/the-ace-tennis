@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>가독성 확인용 임시 프리뷰</title>
+<style>html,body{margin:0;background:#2b2b2b}iframe{border:0;display:block;background:#fff;margin:20px}</style></head>
+<body><iframe id="p" title="더에이스테니스 프리뷰"></iframe>
+<script>
+var q=new URLSearchParams(location.search);
+var w=q.get('w')||'390', h=q.get('h')||'844', sec=q.get('sec');
+var f=document.getElementById('p');
+f.style.width=w+'px'; f.style.height=h+'px';
+f.src='https://tcode1228-code.github.io/the-ace-tennis/'+(sec?('#'+sec):'');
+</script></body></html>
