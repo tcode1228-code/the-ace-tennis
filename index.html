@@ -88,6 +88,7 @@ ul{padding:0; list-style:none;}
 @media (min-width:720px){ .container{width:min(1180px, calc(100% - 72px));} }
 
 .ico{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.ico-k{fill:currentColor; stroke:none;}
 .ball{display:block; width:100%; height:100%;}
 
 /* ---------- 공통 버튼 ---------- */
@@ -109,6 +110,8 @@ ul{padding:0; list-style:none;}
 .btn-green:hover{background:#0D7C5C;}
 .btn-blue{background:var(--blue); color:#fff; box-shadow:0 10px 22px rgba(21,101,192,.24);}
 .btn-blue:hover{background:#1971D2;}
+.btn-kakao{background:#FEE500; color:#3C1E1E; box-shadow:0 10px 22px rgba(244,220,0,.32), inset 0 -2px 0 rgba(60,30,30,.10);}
+.btn-kakao:hover{background:#FFEB4D;}
 .btn-ghost{background:#fff; color:var(--ink); border:1.5px solid var(--line-strong); box-shadow:var(--shadow-sm);}
 .btn-ghost:hover{border-color:var(--green); color:var(--green);}
 .btn-outline{background:#fff; color:var(--ink); border:1.5px solid var(--line-strong);}
@@ -398,7 +401,8 @@ ul{padding:0; list-style:none;}
 .pf-list{display:grid; gap:8px; margin-top:18px;}
 .pf-list li{display:flex; align-items:flex-start; gap:8px; font-size:14px; font-weight:700; line-height:1.5; color:#1E3515; word-break:keep-all;}
 .pf-list .ico{width:18px; height:18px; margin-top:2px; color:#1E3515;}
-.price-feature .btn{margin-top:18px; position:relative; z-index:1;}
+.pf-cta{display:flex; flex-direction:column; gap:8px; width:100%; margin-top:18px; position:relative; z-index:1;}
+.pf-cta .btn{width:100%;}
 .pf-ball{position:absolute; right:-26px; bottom:-28px; width:112px; height:112px; opacity:.8; transform:rotate(-14deg); pointer-events:none;}
 
 .price-board{
@@ -458,7 +462,7 @@ ul{padding:0; list-style:none;}
   .price-layout{grid-template-columns:.86fr 1.14fr; gap:20px; align-items:stretch;}
   .price-feature{padding:38px 36px;}
   .price-feature .pf-sub{margin-bottom:0;}
-  .price-feature .btn{margin-top:auto; align-self:stretch;}
+  .pf-cta{margin-top:auto;}
   .pf-ball{width:190px; height:190px; right:-44px; bottom:-52px;}
 }
 
@@ -487,6 +491,9 @@ ul{padding:0; list-style:none;}
 .comm-cta a.comm-tel{display:inline-flex; align-items:center; gap:7px; min-height:44px; margin-top:2px; font-family:var(--font-disp); font-size:1.7rem; font-weight:700; letter-spacing:.03em; color:var(--green); text-decoration:none;}
 .comm-cta a.comm-tel .ico{width:19px; height:19px;}
 .comm-cta a.comm-tel:hover{text-decoration:underline; text-underline-offset:4px;}
+.comm-cta a.comm-kakao{display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; margin-top:4px; border-radius:999px; background:#FEE500; border:1.5px solid #F0D000; color:#3C1E1E; font-size:14.5px; font-weight:800; letter-spacing:-.01em; text-decoration:none; box-shadow:0 6px 16px rgba(244,220,0,.24);}
+.comm-cta a.comm-kakao .ico{width:17px; height:17px; fill:currentColor; stroke:none;}
+.comm-cta a.comm-kakao:hover{background:#FFEB4D;}
 .comm-photo{padding:0; gap:0;}
 .comm-photo .shot{border-radius:0; aspect-ratio:4/3; background:#CFE0EA;}
 .comm-photo .shot img{object-position:50% 100%;}
@@ -1042,6 +1049,9 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 }
 .phone-big:hover{color:var(--green);}
 .info-hint{margin-top:4px; font-size:13.5px; color:var(--ink-2);}
+.btn-kakao.kakao-cta{margin-top:14px; min-height:50px; font-size:15px;}
+.kakao-hint{margin-top:8px;}
+.kakao-hint strong{font-weight:800; color:var(--ink);}
 .channel-links{display:grid; gap:8px; margin-top:12px;}
 .channel-links a{
   display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 16px; width:100%;
@@ -1052,6 +1062,10 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 .channel-links a:hover{border-color:var(--green); color:var(--green);}
 .channel-links a span{display:none; font-size:13px; font-weight:500; color:var(--ink-2);}
 .channel-links .ico{width:18px; height:18px; color:var(--green);}
+.channel-links a.ch-kakao{background:#FEE500; border-color:#F2D900; color:#3C1E1E;}
+.channel-links a.ch-kakao:hover{border-color:#3C1E1E; color:#3C1E1E;}
+.channel-links a.ch-kakao span{color:rgba(60,30,30,.72);}
+.channel-links a.ch-kakao .ico{color:#3C1E1E; fill:currentColor; stroke:none;}
 @media (min-width:560px){
   .channel-links{display:flex; flex-wrap:wrap;}
   .channel-links a{width:auto;}
@@ -1105,6 +1119,8 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 .f-h{margin-bottom:6px; font-size:13px; font-weight:700; color:var(--lime); letter-spacing:.02em;}
 .footer-links a{display:flex; align-items:center; width:fit-content; min-height:44px; color:#fff; text-decoration:none; font-size:15px; font-weight:600;}
 .footer-links a:hover{color:var(--lime);}
+.footer-links a.f-kakao{gap:8px;}
+.footer-links a.f-kakao .ico{width:17px; height:17px; color:#FEE500; fill:currentColor; stroke:none;}
 .footer-bottom{
   display:flex; flex-wrap:wrap; align-items:center; gap:6px 20px;
   margin-top:38px; padding-top:22px; border-top:1px solid rgba(255,255,255,.16);
@@ -1137,8 +1153,15 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 .ab-call .ico{width:19px; height:19px; color:var(--green);}
 .ab-apply{flex:1.15; background:var(--lime); color:var(--ink); box-shadow:0 8px 20px rgba(156,203,43,.32), inset 0 -2px 0 rgba(18,38,31,.10);}
 .ab-apply .ico{width:18px; height:18px;}
+.ab-kakao{flex:.95; background:#FEE500; color:#3C1E1E; box-shadow:0 8px 20px rgba(244,220,0,.28), inset 0 -2px 0 rgba(60,30,30,.10);}
+.ab-kakao .ico{width:18px; height:18px; fill:currentColor; stroke:none;}
+@media (max-width:400px){
+  .action-bar{gap:7px; padding-left:10px; padding-right:10px;}
+  .ab-btn{gap:5px; font-size:14px;}
+  .ab-btn .ico{width:16px; height:16px;}
+}
 @media (min-width:760px){
-  .action-bar{left:50%; right:auto; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(560px, calc(100% - 48px)); padding:7px; border-radius:999px; border:1px solid var(--line); box-shadow:0 16px 40px rgba(11,75,59,.20);}
+  .action-bar{left:50%; right:auto; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(660px, calc(100% - 48px)); padding:7px; border-radius:999px; border:1px solid var(--line); box-shadow:0 16px 40px rgba(11,75,59,.20);}
   .ab-btn{min-height:48px; border-radius:999px; font-size:15.5px;}
 }
 
@@ -1177,6 +1200,7 @@ html.cm-open, html.cm-open body{overflow:hidden;}
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.1-2.1a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.1 2.1a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-kakao" viewBox="0 0 24 24"><path d="M12 3.2C6.6 3.2 2.4 6.6 2.4 10.8c0 2.6 1.5 4.8 3.8 6.2l-1 3.6c-.1.6.5 1 1.1.7l4.3-2.9c.5.1.9.1 1.4.1 5.4 0 9.6-3.4 9.6-7.6S17.4 3.2 12 3.2z" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <!-- ================= 헤더 ================= -->
@@ -1410,7 +1434,10 @@ html.cm-open, html.cm-open body{overflow:hidden;}
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>정규 등록 시 예약금 100% 환급 — 체험 레슨 무료</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>주차 · 라켓 대여 · 샤워실 · 수건 무료</li>
           </ul>
-          <a class="btn btn-ink" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 신청하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="pf-cta">
+            <a class="btn btn-ink" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 신청하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡으로 문의하기</a>
+          </div>
           <svg class="pf-ball" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-ball"/></svg>
         </article>
 
@@ -1517,7 +1544,7 @@ html.cm-open, html.cm-open body{overflow:hidden;}
             <p class="pb-note">모든 프로그램은 레슨 20분 + 스크린테니스 20분 기준입니다.</p>
             <p class="pb-note">선수준비반 레슨은 <strong>대표 코치 상담 후 진행</strong>됩니다.</p>
             <p class="pb-note">라켓 대여 <strong>무료</strong> · 카드 보증금 10,000원</p>
-            <p class="pb-note">레슨 문의는 전화·문자 <a href="tel:010-8336-9289">010-8336-9289</a>로 해 주세요.</p>
+            <p class="pb-note">레슨 문의는 전화·문자 <a href="tel:010-8336-9289">010-8336-9289</a> 또는 <a href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 해 주세요.</p>
           </div>
         </div>
       </div>
@@ -1896,8 +1923,9 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 
         <article class="comm-card comm-cta reveal">
           <p class="comm-num">동호회 · 행사 참여 문의</p>
-          <p>전화·문자로 편하게 문의해 주세요.</p>
+          <p>전화·문자·카카오톡으로 편하게 문의해 주세요.</p>
           <a class="comm-tel" href="tel:010-8336-9289"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>010-8336-9289</a>
+          <a class="comm-kakao" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 문의</a>
         </article>
       </div>
 
@@ -2364,11 +2392,14 @@ html.cm-open, html.cm-open body{overflow:hidden;}
           <div class="info-block">
             <p class="info-label"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>문의</p>
             <a class="phone-big" href="tel:010-8336-9289">010-8336-9289</a>
-            <p class="info-hint">문자·전화 문의 환영</p>
+            <p class="info-hint">전화·문자·카카오톡 문의 환영</p>
+            <a class="btn btn-kakao kakao-cta" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 문의하기</a>
+            <p class="info-hint kakao-hint">카카오톡 채널 <strong>더에이스테니스아카데미</strong> 1:1 채팅 상담</p>
           </div>
           <div class="info-block">
             <p class="info-label"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>채널</p>
             <div class="channel-links">
+              <a class="ch-kakao" href="https://pf.kakao.com/_tbxfxan" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 채널 <span>더에이스테니스아카데미</span></a>
               <a href="https://www.instagram.com/the_ace_tennis/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>인스타그램 <span>@the_ace_tennis</span></a>
               <a href="https://blog.naver.com/theacetennis" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>네이버 블로그 <span>blog.naver.com/theacetennis</span></a>
             </div>
@@ -2392,6 +2423,7 @@ html.cm-open, html.cm-open body{overflow:hidden;}
           <div class="route-cta">
             <a class="btn btn-blue" href="https://map.naver.com/p/search/%EB%A7%88%EA%B3%A1%EC%A4%91%EC%95%994%EB%A1%9C%2022%20%ED%8C%8C%EC%9D%B8%EC%8A%A4%ED%80%98%EC%96%B4%20A%EB%8F%99" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>네이버 지도에서 보기</a>
             <a class="btn btn-outline" href="tel:010-8336-9289"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 문의</a>
           </div>
         </div>
       </div>
@@ -2428,6 +2460,7 @@ html.cm-open, html.cm-open body{overflow:hidden;}
         </nav>
         <div>
           <p class="f-h">신청 · 문의</p>
+          <a class="f-kakao" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 문의</a>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 신청</a>
           <a href="tel:010-8336-9289">010-8336-9289</a>
           <a href="https://www.instagram.com/the_ace_tennis/" target="_blank" rel="noopener">인스타그램</a>
@@ -2444,8 +2477,9 @@ html.cm-open, html.cm-open body{overflow:hidden;}
 </footer>
 
 <!-- ================= 하단 고정 액션 바 ================= -->
-<nav class="action-bar" aria-label="전화 문의와 체험 레슨 신청">
+<nav class="action-bar" aria-label="전화 문의, 카카오톡 문의와 체험 레슨 신청">
   <a class="ab-btn ab-call" href="tel:010-8336-9289"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전화 문의</a>
+  <a class="ab-btn ab-kakao" href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener"><svg class="ico ico-k" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 문의</a>
   <a class="ab-btn ab-apply" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 신청<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </nav>
 
