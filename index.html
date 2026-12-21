@@ -456,6 +456,12 @@ ul{padding:0; list-style:none;}
 .pb-note strong{font-weight:800; color:var(--ink);}
 .pb-note a{color:var(--green); font-weight:700; text-decoration:none;}
 .pb-note a:hover{text-decoration:underline; text-underline-offset:3px;}
+.pb-direct{display:flex; flex-direction:column; gap:3px; margin-bottom:8px; padding:12px 14px; border-radius:14px; background:var(--lime-soft); border:1px solid #D9EE9B;}
+.pb-direct-title{display:flex; align-items:flex-start; gap:6px; font-size:14px; font-weight:800; line-height:1.45; letter-spacing:-.01em; color:var(--ink); word-break:keep-all;}
+.pb-direct-title .ico{flex:none; width:16px; height:16px; margin-top:2px; color:var(--green);}
+.pb-direct-desc{font-size:13px; line-height:1.6; color:#3C5237; word-break:keep-all;}
+.pb-direct-desc a{color:var(--green); font-weight:800; text-decoration:none;}
+.pb-direct-desc a:hover{text-decoration:underline; text-underline-offset:3px;}
 @media (min-width:620px){ .pg-items{grid-template-columns:1fr 1fr;} }
 
 @media (min-width:960px){
@@ -1541,10 +1547,13 @@ html.cm-open, html.cm-open body{overflow:hidden;}
           </div>
 
           <div class="pb-notes">
+            <div class="pb-direct">
+              <p class="pb-direct-title"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>체험 없이 바로 레슨 등록도 가능해요</span></p>
+              <p class="pb-direct-desc">전화·문자 <a href="tel:010-8336-9289">010-8336-9289</a> 또는 <a href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 빈 타임 확인 후 정규·프리랜서 레슨 모두 바로 등록하실 수 있습니다.</p>
+            </div>
             <p class="pb-note">모든 프로그램은 레슨 20분 + 스크린테니스 20분 기준입니다.</p>
             <p class="pb-note">선수준비반 레슨은 <strong>대표 코치 상담 후 진행</strong>됩니다.</p>
             <p class="pb-note">라켓 대여 <strong>무료</strong> · 카드 보증금 10,000원</p>
-            <p class="pb-note">레슨 문의는 전화·문자 <a href="tel:010-8336-9289">010-8336-9289</a> 또는 <a href="https://pf.kakao.com/_tbxfxan/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 해 주세요.</p>
           </div>
         </div>
       </div>
