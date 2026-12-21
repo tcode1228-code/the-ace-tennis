@@ -642,6 +642,7 @@ ul{padding:0; list-style:none;}
 .news-tag{display:inline-flex; align-items:center; min-height:24px; padding:0 10px; border-radius:999px; background:var(--mint); color:var(--green); font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;}
 .news-card[data-tag="대회"] .news-tag{background:var(--sky); color:var(--blue);}
 .news-card[data-tag="페스티벌"] .news-tag{background:var(--lime-soft); color:#3E5A0E;}
+.news-card[data-tag="이벤트"] .news-tag{background:var(--lime); color:var(--ink);}
 .news-title{display:block; font-size:1.2rem; font-weight:800; letter-spacing:-.02em; line-height:1.38; color:var(--ink); word-break:keep-all;}
 .news-excerpt{
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
@@ -2065,7 +2066,35 @@ html.cm-open, html.cm-open body{overflow:hidden;}
       -->
       <div class="news-grid">
 
-        <!-- 소식 1 · 2026.12.20 · 동호회 -->
+        <!-- 소식 1 · 2026.12.21 · 이벤트 -->
+        <article class="news-card reveal" data-news
+          data-date="2026.12.21" data-tag="이벤트"
+          data-title="🎁 지인 추천 혜택 — 함께 치면 두 분 모두 레슨 1회 또는 볼머신 이용권!"
+          data-photos="images/news-referral-2026-12.png"
+          data-captions="지인 추천 혜택 안내 포스터">
+          <button type="button" class="news-open" aria-label="지인 추천 혜택 소식 자세히 보기">
+            <span class="news-thumb">
+              <img src="images/news-referral-2026-12.png" width="1080" height="1350" alt="지인 추천 혜택 안내 포스터 — 함께 치면 더 즐거운 더에이스테니스" loading="lazy" decoding="async">
+            </span>
+            <span class="news-body">
+              <span class="news-meta"><span class="news-date">2026.12.21</span><span class="news-tag">이벤트</span></span>
+              <span class="news-title">🎁 지인 추천 혜택 — 함께 치면 두 분 모두 레슨 1회 또는 볼머신 이용권!</span>
+              <span class="news-excerpt">소개해 주신 분도, 새로 오신 분도 모두 받으세요! 지인 추천으로 정규·프리랜서 레슨 등록 시 추천하신 회원님과 신규 지인 회원님 두 분 모두에게 레슨 1회 추가 또는 볼머신 이용권을 드립니다.</span>
+              <span class="news-read">일기 전체 읽기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </span>
+          </button>
+          <div class="news-full" hidden>
+            <p>함께 치면 더 즐거운 더에이스테니스 — <strong>지인 추천 혜택</strong>을 소개합니다. 소개해 주신 분도, 새로 오신 분도 모두 받으세요!</p>
+            <p>지인 추천으로 <strong>정규·프리랜서 레슨 등록 시</strong>, 추천하신 회원님과 신규 지인 회원님 <strong>두 분 모두</strong>에게 <strong>레슨 1회 추가 또는 볼머신 이용권</strong>을 드립니다.</p>
+            <ul>
+              <li>지인분이 체험 신청 시 '추천인 성함' 입력 (또는 카톡·방문 시 말씀)</li>
+              <li>지인분 정규 또는 프리랜서 등록 완료 시 두 분 모두 즉시 지급!</li>
+            </ul>
+            <p>문의는 <a href="tel:010-8336-9289">010-8336-9289</a> · 카카오톡 채널 '더에이스테니스아카데미'로 편하게 해 주세요.</p>
+          </div>
+        </article>
+
+        <!-- 소식 2 · 2026.12.20 · 동호회 -->
         <article class="news-card reveal" data-news
           data-date="2026.12.20" data-tag="동호회"
           data-title="TEAM THE ACE CLUB 신규 회원 모집"
