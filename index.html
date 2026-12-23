@@ -213,11 +213,12 @@ ul{margin:0;padding:0;list-style:none;}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,31,24,.9) 0%,rgba(10,46,36,.72) 32%,rgba(10,46,36,.4) 60%,rgba(10,46,36,.26) 100%),linear-gradient(180deg,rgba(7,31,24,.44) 0%,rgba(7,31,24,0) 30%,rgba(7,31,24,.5) 100%);}
 .hero-inner{position:relative;z-index:1;width:100%;}
 .hero-copy{max-width:960px;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.86);margin:0 0 26px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.86);margin:0 0 22px;}
 .hero-eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--lime);}
-.hero h1{margin:0 0 22px;font-size:clamp(1.72rem, 5vw, 4.3rem);font-weight:800;line-height:1.12;letter-spacing:-.045em;word-break:keep-all;}
+.hero h1{margin:0 0 14px;font-size:clamp(1.9rem, 5.6vw, 5rem);font-weight:900;line-height:1.1;letter-spacing:-.05em;word-break:keep-all;}
 .hero h1 .hl{color:var(--lime);}
-.hero-sub{margin:0 0 40px;font-size:clamp(.98rem, 1.4vw, 1.2rem);line-height:1.6;color:rgba(255,255,255,.82);word-break:keep-all;}
+.hero-tagline{margin:0 0 18px;font-size:clamp(.68rem, 1vw, .86rem);font-weight:700;line-height:1.4;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.78);white-space:nowrap;}
+.hero-sub{margin:0 0 38px;font-size:clamp(.98rem, 1.4vw, 1.2rem);line-height:1.6;color:rgba(255,255,255,.84);word-break:keep-all;}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
 
 /* ---------- 핵심 지표 ---------- */
@@ -687,14 +688,15 @@ ul{margin:0;padding:0;list-style:none;}
   .site-header .header-cta{height:38px;padding:0 12px;font-size:.78rem;}
   .hero{min-height:calc(100svh - 75px);padding:calc(var(--header-h) + 28px) 0 28px;align-items:flex-end;}
   .hero-img,.hero-video{object-position:62% center;}
-  .hero-eyebrow{font-size:.8rem;margin-bottom:14px;}
-  .hero h1{font-size:clamp(1.55rem, 6.5vw, 2rem);margin-bottom:12px;}
-  .hero-sub{font-size:.95rem;line-height:1.55;margin-bottom:22px;}
+  .hero-eyebrow{font-size:.76rem;margin-bottom:12px;}
+  .hero h1{font-size:clamp(1.95rem, 8.2vw, 2.4rem);margin-bottom:12px;line-height:1.12;}
+  .hero-tagline{font-size:.6rem;letter-spacing:.16em;margin-bottom:10px;}
+  .hero-sub{font-size:.93rem;line-height:1.5;margin-bottom:20px;}
   .hero-sub .nowrap{white-space:nowrap;}
   .float-actions{transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s var(--ease);}
   body:not(.is-past-hero) .float-actions{opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;}
   .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .hero-actions .btn{width:100%;height:52px;padding:0 10px;font-size:.94rem;gap:4px;}
+  .hero-actions .btn{width:100%;height:52px;padding:0 8px;font-size:.9rem;gap:4px;}
   .hero-actions .btn .ico{display:none;}
   .kpis{padding:14px 0 16px;}
   .kpi{padding-left:8px;}
@@ -852,10 +854,11 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="hero-eyebrow">마곡역 5번 출구 도보 1분 · THE ACE TENNIS</p>
-        <h1 id="hero-title">실내 2면 코트 × 코치 7인,<br><span class="hl">체험 레슨 0원</span></h1>
-        <p class="hero-sub">코치 1:1 레슨 20분 + 볼머신 반복 20분 · <span class="nowrap">등록 시 체험 0원</span></p>
+        <h1 id="hero-title">당신의 첫 스윙을,<br><span class="hl">평생의 기준으로.</span></h1>
+        <p class="hero-tagline">THE FIRST DAY OF FOREVER · THE ACE TENNIS</p>
+        <p class="hero-sub">7인 엘리트 코치진 × 40분 루틴(레슨 20 + 볼머신 20) · <span class="nowrap">등록 시 체험 0원</span></p>
         <div class="hero-actions">
-          <a class="btn btn-lime btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 0원 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-lime btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSfbYey_hXbqFiMeue1DQsaL86fdy6Ulx4zGVOwBdXysK3-zQA/viewform" target="_blank" rel="noopener">체험 레슨 0원 신청 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost btn-lg" href="#pricing">레슨 요금 보기</a>
         </div>
       </div>
