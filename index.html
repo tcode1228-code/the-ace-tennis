@@ -227,6 +227,8 @@ ul{margin:0;padding:0;list-style:none;}
 .section-head{max-width:700px;margin:0 0 48px;}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
 .section-head.center .section-kicker{justify-content:center;}
+.section-head h2{text-wrap:balance;}
+.section-head.center .section-lead{text-wrap:balance;}
 .section-head h2{font-size:clamp(1.85rem, 3.6vw, 2.9rem);font-weight:800;line-height:1.18;letter-spacing:-.035em;margin:0 0 14px;}
 .section-lead{font-size:clamp(1rem, 1.2vw, 1.1rem);line-height:1.72;color:var(--muted);}
 .section-dark .section-lead{color:rgba(255,255,255,.76);}
@@ -237,11 +239,17 @@ ul{margin:0;padding:0;list-style:none;}
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
 .js .reveal.is-in{opacity:1;transform:none;}
 
+/* 가로 레일 스크롤바 — 얇고 둥글게 (화살표 버튼 없음) */
+.coach-rail::-webkit-scrollbar,.rv-grid::-webkit-scrollbar,.news-grid::-webkit-scrollbar,.fest-rail::-webkit-scrollbar{height:8px;}
+.coach-rail::-webkit-scrollbar-track,.rv-grid::-webkit-scrollbar-track,.news-grid::-webkit-scrollbar-track,.fest-rail::-webkit-scrollbar-track{background:transparent;}
+.coach-rail::-webkit-scrollbar-thumb,.rv-grid::-webkit-scrollbar-thumb,.news-grid::-webkit-scrollbar-thumb,.fest-rail::-webkit-scrollbar-thumb{background:#C7D3CD;border-radius:999px;border:2px solid transparent;background-clip:content-box;}
+.coach-rail::-webkit-scrollbar-button,.rv-grid::-webkit-scrollbar-button,.news-grid::-webkit-scrollbar-button,.fest-rail::-webkit-scrollbar-button{display:none;width:0;height:0;}
+
 /* ---------- 코치진 ---------- */
 .rail-nav{display:flex;gap:8px;flex:none;}
 .rail-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;color:var(--forest);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
 .rail-btn:hover{background:var(--forest);border-color:var(--forest);color:#fff;}
-.coach-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
+.coach-rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;}
 .coach-card{flex:0 0 296px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;}
 .coach-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm);border-color:var(--line-strong);}
 .coach-card.is-head .coach-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--lime);border-radius:0;pointer-events:none;}
@@ -388,7 +396,7 @@ ul{margin:0;padding:0;list-style:none;}
 .rv-naver strong{font-size:.98rem;font-weight:800;}
 .rv-naver span{font-size:.84rem;color:var(--muted);}
 .rv-naver small{font-size:.74rem;color:var(--muted);}
-.rv-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
+.rv-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;}
 .rv-card{flex:0 0 340px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;}
 .rv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
 .rv-who{display:flex;align-items:center;gap:10px;min-width:0;}
@@ -441,7 +449,7 @@ ul{margin:0;padding:0;list-style:none;}
 .fest-tab span{font-size:.74rem;color:var(--muted);font-weight:600;}
 .fest-tab.is-on{background:var(--forest);border-color:var(--forest);color:#fff;}
 .fest-tab.is-on span{color:rgba(255,255,255,.7);}
-.fest-rail{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
+.fest-rail{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 16px;}
 .fest-shot{flex:0 0 176px;height:264px;border-radius:14px;scroll-snap-align:start;}
 .fest-shot.wide{flex-basis:300px;height:264px;}
 
@@ -451,7 +459,7 @@ ul{margin:0;padding:0;list-style:none;}
 .nf-txt{display:flex;flex-direction:column;line-height:1.3;}
 .nf-txt strong{font-size:.92rem;font-weight:800;}
 .nf-txt small{font-size:.74rem;color:var(--muted);}
-.news-grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
+.news-grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px 4px;margin:0 -4px -20px -4px;}
 .news-card{flex:0 0 310px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;}
 .news-open{display:flex;flex-direction:column;text-align:left;width:100%;padding:0;border:0;background:none;cursor:pointer;}
 .news-thumb{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#E9EEEC;}
@@ -1189,7 +1197,7 @@ ul{margin:0;padding:0;list-style:none;}
       <header class="section-head center reveal">
         <p class="section-kicker">체험 레슨 루틴</p>
         <h2 id="routine-title">40분이 이렇게 채워집니다</h2>
-        <p class="section-lead">코치가 옆에서 20분 가르치고, 볼머신으로 20분 혼자 익힙니다. 배운 걸 그 자리에서 굳히는 총 40분 루틴입니다.</p>
+        <p class="section-lead">코치가 옆에서 20분 가르치고, 볼머신으로 20분 혼자 익힙니다. 배운 걸 그 자리에서 굳히는 총&nbsp;40분 루틴입니다.</p>
       </header>
 
       <div class="steps">
@@ -1258,7 +1266,7 @@ ul{margin:0;padding:0;list-style:none;}
       <p class="gal-hint"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg>사진을 탭하면 크게 볼 수 있어요</p>
 
       <ul class="fac-list">
-        <li class="reveal"><span class="fac-idx">01</span><strong>실내 정규 하드코트 1면 · 층고 4m</strong><p>4m 높은 층고의 실내 정규 하드코트. 사계절 냉난방이 완비되어 비·눈·폭염·한파에도 정상 운영합니다.</p></li>
+        <li class="reveal"><span class="fac-idx">01</span><strong>사계절 냉난방 · 날씨 영향 없음</strong><p>4m 높은 층고의 실내 정규 하드코트 1면. 사계절 냉난방이 완비되어 비·눈·폭염·한파에도 정상 운영합니다.</p></li>
         <li class="reveal"><span class="fac-idx">02</span><strong>24시 무인 볼머신 연습장 · 볼머신 2대</strong><p>무인 볼머신 2대를 갖춘 24시 연습장에서 레슨 직후 바로 반복 연습합니다. 지하 1층으로 확장 이전했습니다.</p></li>
         <li class="reveal"><span class="fac-idx">03</span><strong>아카데미 내 라켓 스트링(줄) 교체</strong><p>라켓 스트링(줄) 교체가 가능합니다. 소요 시간은 작업량에 따라 현장에서 안내해 드립니다.</p></li>
         <li class="reveal"><span class="fac-idx">04</span><strong>건물 내 무료 주차 2시간 지원</strong><p>파인스퀘어 건물 내 주차장을 2시간 무료로 지원합니다.</p></li>
