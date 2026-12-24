@@ -2577,5 +2577,33 @@ ul{margin:0;padding:0;list-style:none;}
 })();
 </script>
 
+<!-- 방문자 비공개 집계: 화면에 표시하지 않음 · 대표님만 Google Forms 응답으로 Today/Total 조회 -->
+<script>
+(function(){
+  'use strict';
+  try {
+    if (!/(^|\.)theacetennis\.kr$/.test(location.hostname)) { return; }
+    var KEY = 'ta_visit_v1';
+    if (sessionStorage.getItem(KEY)) { return; }
+    var ua = navigator.userAgent || '';
+    if (/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|kakaotalk-scrap|twitterbot|yeti|daum|headless|lighthouse|pagespeed|curl|wget|python|axios|okhttp/i.test(ua)) { return; }
+    var ref = 'direct';
+    try {
+      if (document.referrer) {
+        var from = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (from && from !== location.hostname.replace(/^www\./, '')) { ref = from; }
+      }
+    } catch (e) {}
+    var body = new URLSearchParams();
+    body.set('entry.1153977866', (location.pathname || '/').slice(0, 200));
+    body.set('entry.472609465', ref.slice(0, 100));
+    sessionStorage.setItem(KEY, '1');
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfI7tGRLPTGoEvPKJawh7Swb1h3vB2kqe43t_3jullyB2WXcQ/formResponse', {
+      method: 'POST', mode: 'no-cors', keepalive: true, body: body
+    }).catch(function(){ try { sessionStorage.removeItem(KEY); } catch (e) {} });
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
